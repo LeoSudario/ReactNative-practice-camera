@@ -34,7 +34,13 @@
         {
           "photosPermission": "O aplicativo precisa de acesso à galeria."
         }
-      ]
-    ]
+      ],
+      "expo-asset"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "9e3ccc00-ba43-417f-97cf-ef98053bd2df"
+      }
+    }
   }
 }
