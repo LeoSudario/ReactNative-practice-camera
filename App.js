@@ -1,27 +1,22 @@
 import React, { useState, useEffect, useRef } from "react";
 import { View, Text, TouchableOpacity, Image, StyleSheet, Alert } from "react-native";
-// Importando os hooks modernos da Vision Camera
 import { Camera, useCameraDevice, useCameraPermission, useMicrophonePermission } from "react-native-vision-camera";
 import * as MediaLibrary from "expo-media-library";
 
 export default function App() {
-  // 1. Gerenciamento de Permissões
   const { hasPermission: hasCamera, requestPermission: reqCamera } = useCameraPermission();
   const { hasPermission: hasMic, requestPermission: reqMic } = useMicrophonePermission();
   const [mediaLibPermission, reqMediaLib] = MediaLibrary.usePermissions();
 
-  // 2. Configurações da Câmera
-  const [cameraPosition, setCameraPosition] = useState("back"); // 'back' ou 'front'
+  const [cameraPosition, setCameraPosition] = useState("back"); 
   const device = useCameraDevice(cameraPosition);
   const cameraRef = useRef(null);
 
-  // 3. Estados de Controle (Tarefas e Extras)
   const [flash, setFlash] = useState("off");
   const [isRecording, setIsRecording] = useState(false);
-  const [mediaPreview, setMediaPreview] = useState(null); // Guarda a foto tirada para mostrar na tela
-  const [mediaType, setMediaType] = useState(null); // 'photo' ou 'video'
+  const [mediaPreview, setMediaPreview] = useState(null); 
+  const [mediaType, setMediaType] = useState(null); 
 
-  // Solicita as permissões assim que o app abre
   useEffect(() => {
     (async () => {
       if (!hasCamera) await reqCamera();
@@ -30,7 +25,6 @@ export default function App() {
     })();
   }, [hasCamera, hasMic, mediaLibPermission]);
 
-  // Se o celular não tiver câmera ou ainda não deu permissão
   if (!device || !hasCamera) {
     return (
       <View style={styles.center}>
@@ -38,8 +32,6 @@ export default function App() {
       </View>
     );
   }
-
-  // --- FUNÇÕES DE AÇÃO ---
 
   const saveToGallery = async (uri) => {
     try {
@@ -89,9 +81,6 @@ export default function App() {
   const toggleCamera = () => setCameraPosition(p => p === "back" ? "front" : "back");
   const toggleFlash = () => setFlash(f => f === "off" ? "on" : "off");
 
-  // --- RENDERIZAÇÃO ---
-
-  // Se o usuário tirou foto/vídeo, mostramos o preview ou mensagem de sucesso
   if (mediaPreview) {
     return (
       <View style={styles.container}>
@@ -109,7 +98,6 @@ export default function App() {
     );
   }
 
-  // Se não tem mídia em preview, mostra a Câmera Nativa em Tempo Real
   return (
     <View style={styles.container}>
       <Camera
@@ -122,7 +110,6 @@ export default function App() {
         audio={true}
       />
 
-      {/* Botões Superiores (Extras) */}
       <View style={styles.topBar}>
         <TouchableOpacity style={styles.btnExtra} onPress={toggleFlash}>
           <Text style={styles.btnTextInfo}>Flash: {flash}</Text>
@@ -132,7 +119,6 @@ export default function App() {
         </TouchableOpacity>
       </View>
 
-      {/* Botões Inferiores (Foto e Vídeo) */}
       <View style={styles.bottomBar}>
         <TouchableOpacity style={styles.btnFoto} onPress={takePhoto} disabled={isRecording}>
           <Text style={styles.btnText}>Tirar Foto</Text>
